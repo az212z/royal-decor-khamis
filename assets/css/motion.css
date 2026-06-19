@@ -1,0 +1,47 @@
+/* ====== Royal Decor — Premium Motion Layer (additive, brand-tuned) ======
+   Identity: deep maroon + gold. Loaded after style.css. Non-breaking. */
+
+#mo-prog{
+  position:fixed; top:0; inset-inline:0; height:3px; z-index:1200;
+  transform-origin:right; transform:scaleX(0); pointer-events:none; will-change:transform;
+  background:linear-gradient(90deg, var(--gold), var(--brand));
+}
+
+/* hero image: slow settle + sheen sweep */
+.hero-media{position:relative; overflow:hidden;}
+.hero-media img{animation:mo-settle 1.7s var(--ease-out) both; will-change:transform;}
+@keyframes mo-settle{from{transform:scale(1.12)} to{transform:scale(1)}}
+.hero-media::after{
+  content:""; position:absolute; inset:0; z-index:3; pointer-events:none;
+  background:linear-gradient(115deg, transparent 40%, rgba(255,255,255,.2) 50%, transparent 60%);
+  transform:translateX(-130%); animation:mo-sheen 1.7s var(--ease-out) .6s 1;
+}
+@keyframes mo-sheen{0%{transform:translateX(-130%);opacity:0}18%{opacity:1}100%{transform:translateX(130%);opacity:0}}
+
+/* primary + gold buttons: arrow + lift (magnetic via JS) */
+.btn-primary, .btn-gold{position:relative; will-change:transform; transition:transform .3s var(--ease-out), box-shadow .3s var(--ease-out), background .3s;}
+.btn-primary::after, .btn-gold::after{content:"\2190"; display:inline-block; margin-inline-start:8px; transition:transform .35s var(--ease-out);}
+.btn-primary:hover, .btn-gold:hover{transform:translateY(-3px); box-shadow:0 16px 32px -14px rgba(94,31,46,.5);}
+.btn-primary:hover::after, .btn-gold:hover::after{transform:translateX(-6px);}
+.btn-outline:hover, .btn-ghost-light:hover{transform:translateY(-3px);}
+
+/* service cards: accent top-line draw + lift + icon pop */
+.svc-card{position:relative; overflow:hidden; transition:transform .4s var(--ease-out), box-shadow .4s var(--ease-out);}
+.svc-card::before{content:""; position:absolute; top:0; inset-inline:0; height:3px; background:var(--gold); transform:scaleX(0); transform-origin:right; transition:transform .45s var(--ease-out);}
+.svc-card:hover{transform:translateY(-6px);}
+.svc-card:hover::before{transform:scaleX(1);}
+.svc-ic{transition:transform .4s var(--ease-out), color .3s;}
+.svc-card:hover .svc-ic{transform:translateY(-3px) scale(1.08); color:var(--gold-deep);}
+
+/* enhance the existing WhatsApp FAB with a pulse halo */
+.fab-wa{position:relative;}
+.fab-wa::before{content:""; position:absolute; inset:0; border-radius:inherit; background:#25D366; z-index:-1; animation:mo-pulse 2.4s ease-out infinite;}
+@keyframes mo-pulse{0%{transform:scale(1);opacity:.5}70%,100%{transform:scale(1.85);opacity:0}}
+
+@media (prefers-reduced-motion:reduce){
+  #mo-prog{display:none;}
+  .hero-media img{animation:none; transform:none;}
+  .hero-media::after, .fab-wa::before{animation:none;}
+  .hero-media::after{display:none;}
+  .btn-primary::after, .btn-gold::after{transition:none;}
+}
