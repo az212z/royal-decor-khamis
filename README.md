@@ -51,3 +51,10 @@ npm i -D @playwright/test && npx playwright install
 npx playwright test
 ```
 > ملاحظة: لا يتم رفع `node_modules` أو `package.json` ضمن المستودع.
+
+---
+## 🚀 النشر والاختبار
+- **الرابط:** https://az212z.github.io/royal-decor-khamis/ · **المستودع:** https://github.com/az212z/royal-decor-khamis
+- **Playwright:** ✅ status 200، صفر أخطاء console، نموذج تفاعلي، قائمة جوال ملء الشاشة (390/390)، لا تمرير أفقي، صفر صور مكسورة. 
+- **Lighthouse:** الأداء 79 · الوصولية 95 · أفضل الممارسات 100 · SEO 100
+- **التقييم (قوقل):** 4.2 (74) · **المدينة:** خميس مشيط · **Backend:** غير مربوط (نموذج → واتساب/اتصال + localStorage) · **الصور:** حقيقية من خرائط قوقل، مُنقّاة من صور المنافسين.
